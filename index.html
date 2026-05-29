@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>REDCOL | Dashboard Ejecutivo Nacional 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e17;--surface:#111827;--surface2:#1a2236;--border:#1e293b;--text:#e2e8f0;--text2:#94a3b8;--accent:#00e5ff;--accent2:#7c3aed;--green:#00e676;--red:#ff1744;--orange:#ff9800;--gold:#ffd600}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.container{max-width:1280px;margin:0 auto;padding:0 24px}
+
+.hero{position:relative;padding:60px 0 40px;text-align:center;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(0,229,255,.08) 0%,transparent 70%);pointer-events:none}
+.hero-badge{display:inline-block;padding:6px 18px;border:1px solid var(--accent);border-radius:20px;font-size:11px;font-weight:600;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:clamp(28px,5vw,48px);font-weight:900;background:linear-gradient(135deg,#fff 0%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px}
+.hero p{color:var(--text2);font-size:15px;margin-top:8px;max-width:600px;margin-inline:auto}
+
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin:32px 0}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 16px;text-align:center;position:relative;overflow:hidden;transition:border-color .3s}
+.kpi:hover{border-color:var(--accent)}
+.kpi-val{font-size:28px;font-weight:800;color:#fff}
+.kpi-label{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+.kpi-val.accent{color:var(--accent)}
+
+.section{margin:48px 0}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.section-head .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.section-head h2{font-size:20px;font-weight:700;letter-spacing:-.5px}
+.section-head .tag{font-size:10px;padding:3px 10px;border-radius:10px;background:var(--accent);color:var(--bg);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+
+.ranking-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+table.ranking{width:100%;border-collapse:collapse}
+table.ranking th{text-align:left;padding:14px 16px;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text2);border-bottom:1px solid var(--border);background:var(--surface2)}
+table.ranking td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px}
+table.ranking tr:last-child td{border-bottom:none}
+.rk-rank{font-weight:800;color:var(--accent);font-size:18px}
+.rk-name{font-weight:600}
+.rk-bar-cell{width:30%}
+.rk-bar{height:28px;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;min-width:60px}
+.rk-bar span{font-size:12px;font-weight:700;color:#fff}
+.rk-brecha{font-weight:600;font-size:13px}
+.badge{display:inline-block;padding:4px 12px;border-radius:8px;font-size:11px;font-weight:600;letter-spacing:.5px;white-space:nowrap}
+
+.proj-panel{display:grid;grid-template-columns:1fr;gap:24px}
+.proj-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px}
+.proj-box h3{font-size:16px;font-weight:700;margin-bottom:16px}
+.cov-meter{margin-top:16px}
+.cov-bar-bg{height:12px;background:var(--surface2);border-radius:6px;overflow:hidden}
+.cov-bar-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:6px;transition:width 1s ease}
+.cov-label{display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-top:6px}
+
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.col-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.card-rank{font-size:22px;font-weight:900;color:var(--accent)}
+.card-score{font-size:42px;font-weight:900;color:#fff;line-height:1}
+.card-meta{display:flex;gap:16px;margin-top:8px;font-size:12px;color:var(--text2)}
+.card-proj{margin-top:12px;padding:10px;background:var(--surface2);border-radius:8px;font-size:13px}
+.proj-label{color:var(--text2)}
+.proj-val{font-weight:700;color:#fff}
+.card-bullets{margin-top:12px;padding-left:16px}
+.card-bullets li{font-size:12px;color:var(--text2);margin-bottom:4px}
+
+.meth-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;font-size:13px;color:var(--text2)}
+.meth-box h3{color:var(--text);font-size:15px;margin-bottom:12px}
+.meth-box ul{padding-left:18px}
+
+.footer{text-align:center;padding:40px 0 24px;font-size:11px;color:var(--text2);border-top:1px solid var(--border);margin-top:48px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="container">
+<div class="hero-badge">Informe Ejecutivo Nacional Actualizado</div>
+<h1>REDCOL Calendario B — ICFES 2026</h1>
+<p>Consolidado oficial y proyecciones de Grado 12° actualizados (V2).</p>
+</div>
+</header>
+
+<div class="container">
+<div class="kpi-strip">
+<div class="kpi"><div class="kpi-val accent">341.18</div><div class="kpi-label">Promedio Red Oficial</div></div>
+<div class="kpi"><div class="kpi-val">371.7</div><div class="kpi-label">Líder Oficial</div></div>
+<div class="kpi"><div class="kpi-val accent">9</div><div class="kpi-label">Colegios con Proyección</div></div>
+<div class="kpi"><div class="kpi-val" style="color:var(--orange)">0</div><div class="kpi-label">Sin Datos Suficientes</div></div>
+</div>
+
+<div class="section">
+<div class="section-head"><div class="dot"></div><h2>Ranking Oficial e Indicadores Proyectivos</h2><span class="tag">Oficial / Proyectado</span></div>
+<div class="ranking-wrap">
+<table class="ranking">
+<thead><tr><th>#</th><th>Institución</th><th>Puntaje Global 2026</th><th>vs Red</th><th>Proyección</th><th>Confianza</th><th>Estado Comparación</th></tr></thead>
+<tbody><tr>
+<td class="rk-rank">1</td>
+<td class="rk-name">NEW CAMBRIDGE BUCARAMANGA</td>
+<td class="rk-bar-cell"><div class="rk-bar" style="width:100%"><span>371.7</span></div></td>
+<td class="rk-brecha" style="color:#00e676">+30.52</td>
+<td class="rk-ppt3">324.6</td>
+<td><span class="badge" style="background:#ffd60022;color:#ffd600;border:1px solid #ffd60044">Media</span></td>
+<td><span class="badge" style="background:#00e67622;color:#00e676;border:1px solid #00e67644">▲ SUBIÓ</span></td>
+</tr><tr>
+<td class="rk-rank">2</td>
+<td class="rk-name">SANTA FRANCISCA ROMANA BOGOTÁ</td>
+<td class="rk-bar-cell"><div class="rk-bar" style="width:94%"><span>350.0</span></div></td>
+<td class="rk-brecha" style="color:#00e676">+8.82</td>
+<td class="rk-ppt3">358.0</td>
+<td><span class="badge" style="background:#ffd60022;color:#ffd600;border:1px solid #ffd60044">Media</span></td>
+<td><span class="badge" style="background:#ff174422;color:#ff1744;border:1px solid #ff174444">▼ BAJÓ</span></td>
+</tr><tr>
+<td class="rk-rank">3</td>
+<td class="rk-name">BRITÁNICO CARTAGENA</td>
+<td class="rk-bar-cell"><div class="rk-bar" style="width:92%"><span>342.7</span></div></td>
+<td class="rk-brecha" style="color:#00e676">+1.52</td>
+<td class="rk-ppt3">371.1</td>
+<td><span class="badge" style="background:#00e67622;color:#00e676;border:1px solid #00e67644">Alta</span></td>
+<td><span class="badge" style="background:#ff174422;color:#ff1744;border:1px solid #ff174444">▼ BAJÓ</span></td>
+</tr><tr>
+<td class="rk-rank">4</td>
+<td class="rk-name">ARBOLEDA SCHOOL CALI</td>
+<td class="rk-bar-cell"><div class="rk-bar" style="width:91%"><span>341.5</span></div></td>
+<td class="rk-brecha" style="color:#00e676">+0.32</td>
+<td class="rk-ppt3">339.3</td>
+<td><span class="badge" style="background:#00e67622;color:#00e676;border:1px solid #00e67644">Alta</span></td>
+<td><span class="badge" style="background:#00e5ff22;color:#00e5ff;border:1px solid #00e5ff44">◆ SE MANTUVO</span></td>
+</tr><tr>
+<td class="rk-rank">5</td>
+<td class="rk-name">VERMONT SCHOOL MEDELLÍN</td>
+<td class="rk-bar-cell"><div class="rk-bar" style="width:91%"><span>340.3</span></div></td>
+<td class="rk-brecha" style="color:#ff5252">-0.88</td>
+<td class="rk-ppt3">343.2</td>
+<td><span class="badge" style="background:#00e67622;color:#00e676;border:1px solid #00e67644">Alta</span></td>
+<td><span class="badge" style="background:#00e5ff22;color:#00e5ff;border:1px solid #00e5ff44">◆ SE MANTUVO</span></td>
+</tr><tr>
+<td class="rk-rank">6</td>
+<td class="rk-name">NEWPORT SCHOOL</td>
+<td class="rk-bar-cell"><div class="rk-bar" style="width:89%"><span>334.4</span></div></td>
+<td class="rk-brecha" style="color:#ff5252">-6.78</td>
+<td class="rk-ppt3">341.3</td>
+<td><span class="badge" style="background:#ffd60022;color:#ffd600;border:1px solid #ffd60044">Media</span></td>
+<td><span class="badge" style="background:#ff174422;color:#ff1744;border:1px solid #ff174444">▼ BAJÓ</span></td>
+</tr><tr>
+<td class="rk-rank">7</td>
+<td class="rk-name">NEW CAMBRIDGE CALI</td>
+<td class="rk-bar-cell"><div class="rk-bar" style="width:89%"><span>331.9</span></div></td>
+<td class="rk-brecha" style="color:#ff5252">-9.28</td>
+<td class="rk-ppt3">313.9</td>
+<td><span class="badge" style="background:#00e67622;color:#00e676;border:1px solid #00e67644">Alta</span></td>
+<td><span class="badge" style="background:#00e67622;color:#00e676;border:1px solid #00e67644">▲ SUBIÓ</span></td>
+</tr><tr>
+<td class="rk-rank">8</td>
+<td class="rk-name">GIMNASIO DEL NORTE</td>
+<td class="rk-bar-cell"><div class="rk-bar" style="width:88%"><span>329.7</span></div></td>
+<td class="rk-brecha" style="color:#ff5252">-11.48</td>
+<td class="rk-ppt3">334.3</td>
+<td><span class="badge" style="background:#00e67622;color:#00e676;border:1px solid #00e67644">Alta</span></td>
+<td><span class="badge" style="background:#00e5ff22;color:#00e5ff;border:1px solid #00e5ff44">◆ SE MANTUVO</span></td>
+</tr><tr>
+<td class="rk-rank">9</td>
+<td class="rk-name">BURECHE SCHOOL</td>
+<td class="rk-bar-cell"><div class="rk-bar" style="width:88%"><span>328.4</span></div></td>
+<td class="rk-brecha" style="color:#ff5252">-12.78</td>
+<td class="rk-ppt3">331.4</td>
+<td><span class="badge" style="background:#00e67622;color:#00e676;border:1px solid #00e67644">Alta</span></td>
+<td><span class="badge" style="background:#00e5ff22;color:#00e5ff;border:1px solid #00e5ff44">◆ SE MANTUVO</span></td>
+</tr></tbody>
+</table>
+</div>
+</div>
+
+<div class="section">
+<div class="section-head"><div class="dot"></div><h2>Meta vs Real — Cobertura Actual</h2><span class="tag">Cobertura</span></div>
+<div class="proj-panel">
+<div class="proj-box">
+<h3>Cobertura del Modelo Proyectivo</h3>
+<p style="font-size:13px;color:var(--text2);margin-bottom:16px">El motor opera con PPT-3 (Alta Confianza: ≥3 simulacros) o proyección preliminar (Media Confianza: 2 simulacros).</p>
+<div class="cov-meter">
+<div class="cov-bar-bg"><div class="cov-bar-fill" style="width:100%"></div></div>
+<div class="cov-label"><span>9 de 9 colegios (100%)</span><span>Meta: 100%</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-head"><div class="dot"></div><h2>Fichas por Institución</h2><span class="tag">Detalle</span></div>
+<div class="cards-grid"><div class="col-card">
+<div class="card-head"><span class="card-rank">#1</span><h3>NEW CAMBRIDGE BUCARAMANGA</h3></div>
+<div class="card-score">371.7<small>pts</small></div>
+<div class="card-meta"><span>vs Red: <b style="color:#00e676">+30.52</b></span><span>vs Líder: <b style="color:#ff5252">0.0</b></span></div>
+<div class="card-proj">
+            <span class="proj-label">Estimación preliminar 2 cortes (2 sim):</span> 
+            <span class="proj-val">324.6</span> 
+            <span class="proj-delta" style="color:#00e5ff">Δ +47.1</span>
+        </div>
+<ul class="card-bullets">
+<li>Promedio histórico de simulacros 12°: 325.8</li>
+<li>El salto en interpretación matemática de +31.5% valida el modelo de maduración cognitiva en 12°.</li><li>Sociales se mantiene como la debilidad crítica transversal con un crecimiento marginal de apenas el 2%.</li><li>La reducción de la desviación estándar en 12° sugiere grupos más compactos y listos para la prueba real.</li></ul>
+</div><div class="col-card">
+<div class="card-head"><span class="card-rank">#2</span><h3>SANTA FRANCISCA ROMANA BOGOTÁ</h3></div>
+<div class="card-score">350.0<small>pts</small></div>
+<div class="card-meta"><span>vs Red: <b style="color:#00e676">+8.82</b></span><span>vs Líder: <b style="color:#ff5252">-21.7</b></span></div>
+<div class="card-proj">
+            <span class="proj-label">Estimación preliminar 2 cortes (2 sim):</span> 
+            <span class="proj-val">358.0</span> 
+            <span class="proj-delta" style="color:#00e5ff">Δ -8.0</span>
+        </div>
+<ul class="card-bullets">
+<li>Promedio histórico de simulacros 12°: 357.9</li>
+<li class='na'>Sin diagnóstico cualitativo disponible.</li></ul>
+</div><div class="col-card">
+<div class="card-head"><span class="card-rank">#3</span><h3>BRITÁNICO CARTAGENA</h3></div>
+<div class="card-score">342.7<small>pts</small></div>
+<div class="card-meta"><span>vs Red: <b style="color:#00e676">+1.52</b></span><span>vs Líder: <b style="color:#ff5252">-29.0</b></span></div>
+<div class="card-proj">
+            <span class="proj-label">Estimación PPT-3 (4 sim):</span> 
+            <span class="proj-val">371.1</span> 
+            <span class="proj-delta" style="color:#00e5ff">Δ -28.4</span>
+        </div>
+<ul class="card-bullets"><li class='na'>Sin diagnóstico cualitativo disponible.</li></ul>
+</div><div class="col-card">
+<div class="card-head"><span class="card-rank">#4</span><h3>ARBOLEDA SCHOOL CALI</h3></div>
+<div class="card-score">341.5<small>pts</small></div>
+<div class="card-meta"><span>vs Red: <b style="color:#00e676">+0.32</b></span><span>vs Líder: <b style="color:#ff5252">-30.2</b></span></div>
+<div class="card-proj">
+            <span class="proj-label">Estimación PPT-3 (4 sim):</span> 
+            <span class="proj-val">339.3</span> 
+            <span class="proj-delta" style="color:#00e5ff">Δ +2.2</span>
+        </div>
+<ul class="card-bullets"><li class='na'>Sin diagnóstico cualitativo disponible.</li></ul>
+</div><div class="col-card">
+<div class="card-head"><span class="card-rank">#5</span><h3>VERMONT SCHOOL MEDELLÍN</h3></div>
+<div class="card-score">340.3<small>pts</small></div>
+<div class="card-meta"><span>vs Red: <b style="color:#ff5252">-0.88</b></span><span>vs Líder: <b style="color:#ff5252">-31.4</b></span></div>
+<div class="card-proj">
+            <span class="proj-label">Estimación PPT-3 (3 sim):</span> 
+            <span class="proj-val">343.2</span> 
+            <span class="proj-delta" style="color:#00e5ff">Δ -2.9</span>
+        </div>
+<ul class="card-bullets">
+<li>Promedio histórico de simulacros 12°: 345.2</li>
+<li>Tuvo la mejora más dramática de toda la promoción de líderes, cruzando la barrera hacia el Nivel Avanzado.</li><li>Los estudiantes saben leer gráficas pero no validar procedimientos (51% de fracaso en argumentación).</li></ul>
+</div><div class="col-card">
+<div class="card-head"><span class="card-rank">#6</span><h3>NEWPORT SCHOOL</h3></div>
+<div class="card-score">334.4<small>pts</small></div>
+<div class="card-meta"><span>vs Red: <b style="color:#ff5252">-6.78</b></span><span>vs Líder: <b style="color:#ff5252">-37.3</b></span></div>
+<div class="card-proj">
+            <span class="proj-label">Estimación preliminar 2 cortes (2 sim):</span> 
+            <span class="proj-val">341.3</span> 
+            <span class="proj-delta" style="color:#00e5ff">Δ -6.9</span>
+        </div>
+<ul class="card-bullets"><li>Ciclo Noviembre 2025 - Febrero 2026 | Grados 11° y 12°</li><li>A diferencia del grado 12°, los promedios del grado 11° se ubican en niveles Insuficientes.</li><li>Relación entre el Promedio del área y la Desviación Estándar.</li></ul>
+</div><div class="col-card">
+<div class="card-head"><span class="card-rank">#7</span><h3>NEW CAMBRIDGE CALI</h3></div>
+<div class="card-score">331.9<small>pts</small></div>
+<div class="card-meta"><span>vs Red: <b style="color:#ff5252">-9.28</b></span><span>vs Líder: <b style="color:#ff5252">-39.8</b></span></div>
+<div class="card-proj">
+            <span class="proj-label">Estimación PPT-3 (3 sim):</span> 
+            <span class="proj-val">313.9</span> 
+            <span class="proj-delta" style="color:#00e676">Δ +18.0</span>
+        </div>
+<ul class="card-bullets">
+<li>Promedio histórico de simulacros 12°: 309.0</li>
+<li>Fuerte recuperación en el simulacro de enero impulsó el desempeño final por encima de la expectativa proyectada.</li><li>Óptimo (Inglés) / Actualización (Lectura) / Transición (Sociales).</li></ul>
+</div><div class="col-card">
+<div class="card-head"><span class="card-rank">#8</span><h3>GIMNASIO DEL NORTE</h3></div>
+<div class="card-score">329.7<small>pts</small></div>
+<div class="card-meta"><span>vs Red: <b style="color:#ff5252">-11.48</b></span><span>vs Líder: <b style="color:#ff5252">-42.0</b></span></div>
+<div class="card-proj">
+            <span class="proj-label">Estimación PPT-3 (3 sim depurados):</span> 
+            <span class="proj-val">334.3</span> 
+            <span class="proj-delta" style="color:#00e5ff">Δ -4.6</span>
+        </div>
+<ul class="card-bullets">
+<li>Promedio histórico de simulacros 12°: 324.0</li>
+<li>El salto atípico en el simulacro de mayo (367.0) compensa el valle de febrero, resultando en un delta conservador que se enmarca dentro de la banda de tolerancia.</li><li>Cohorte auditada y aislada exclusivamente a simulacros 12° comprobados.</li></ul>
+</div><div class="col-card">
+<div class="card-head"><span class="card-rank">#9</span><h3>BURECHE SCHOOL</h3></div>
+<div class="card-score">328.4<small>pts</small></div>
+<div class="card-meta"><span>vs Red: <b style="color:#ff5252">-12.78</b></span><span>vs Líder: <b style="color:#ff5252">-43.3</b></span></div>
+<div class="card-proj">
+            <span class="proj-label">Estimación PPT-3 (3 sim):</span> 
+            <span class="proj-val">331.4</span> 
+            <span class="proj-delta" style="color:#00e5ff">Δ -3.0</span>
+        </div>
+<ul class="card-bullets"><li>El grupo 12°A presenta un estancamiento crítico en Razonamiento y Argumentación Matemática.</li><li>Con 92% de error en 11°A y 80% en 11°B, esta competencia constituye el mayor vacío de contenido declarativo.</li></ul>
+</div></div>
+</div>
+
+<div class="section">
+<div class="section-head"><div class="dot"></div><h2>Metodología y Limitaciones</h2></div>
+<div class="meth-box">
+<h3>Modelo Predictivo Mejorado</h3>
+<ul>
+<li><b>Alta Confianza (≥3 simulacros):</b> PPT-3 (50% último / 30% penúltimo / 20% antepenúltimo).</li>
+<li><b>Media Confianza (2 simulacros):</b> Preliminar (60% último / 40% penúltimo).</li>
+<li><b>Insuficiente (0-1 simulacros):</b> Sin proyección formal.</li>
+</ul>
+<h3 style="margin-top:16px">Banda de Tolerancia</h3>
+<p>±5 puntos sobre el oficial 2026. Si no existe oficial cargado, la clasificación se marca como "Pendiente oficial".</p>
+</div>
+</div>
+
+</div>
+
+<footer class="footer">
+<div class="container">
+<p>REDCOL Dashboard Ejecutivo Nacional — Generado el 2026-05-28 — Fuente: pipeline de analítica actualizado</p>
+</div>
+</footer>
+
+</body>
+</html>
